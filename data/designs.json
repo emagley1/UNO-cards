@@ -82,6 +82,14 @@
     "#ffffff"
    ]
   },
-  "tagline": "Black, red, gold and white with flame streaks and the OKC fireball logo"
+  "tagline": "Black, red, gold and white with flame streaks and the OKC fireball logo",
+  "back": {
+   "text": "UNO",
+   "oval": "#b3101f",
+   "ovalLight": "#e8333f",
+   "face": "#ffc20e",
+   "faceLight": "#ffe066",
+   "depth": "#8e0e18"
+  }
  }
 ]
