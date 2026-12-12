@@ -1,42 +1,10 @@
-const PAGE_SIZE = 120;
-const CART_KEY = 'uno-cart';
-
-const $ = (id) => document.getElementById(id);
-const state = { catalog: null, results: [], shown: 0, cart: new Map(), filters: {}, custom: {} }; // cart: card id → number of copies
-let byId = new Map();
+// UNO Deck Designer: pick a deck, see every card in it, export a print PDF.
+// Decks come from data/designs.json; data/cards.json (built by tools/build-data.py) lists each
+// deck's cards and how many copies a full deck has.
 
 const CUSTOM_KEY = 'uno-custom-text';
-let designs = new Map();
-const designOf = (card) => designs.get(card.design);
-
-// Cards are drawn by art.js instead of loaded from image files. Small renders for the grid are
-// kept as blob URLs; a custom wild is redrawn whenever its house rule changes.
-const thumbs = new Map();
-const customText = (card) => state.custom[card.id] || '';
-
-function thumbUrl(card) {
-  if (!thumbs.has(card.id)) {
-    thumbs.set(card.id, renderCard(designOf(card), card, { scale: 0.4, customText: customText(card) })
-      .then((c) => new Promise((resolve) => c.toBlob(resolve, 'image/png')))
-      .then((blob) => URL.createObjectURL(blob)));
-  }
-  return thumbs.get(card.id);
-}
-
-// Fills an <img> with a card's thumbnail once it has been drawn.
-function setThumb(img, card) {
-  thumbUrl(card).then((url) => { img.src = url; });
-  return img;
-}
-
-function refreshThumb(card) {
-  const old = thumbs.get(card.id);
-  thumbs.delete(card.id);
-  old?.then((url) => setTimeout(() => URL.revokeObjectURL(url), 5000));
-  thumbUrl(card).then((url) => {
-    document.querySelectorAll(`img[data-card="${CSS.escape(card.id)}"]`).forEach((img) => { img.src = url; });
-  });
-}
+const $ = (id) => document.getElementById(id);
+const state = { designs: [], cards: [], design: null, custom: {} };
 
 function el(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
@@ -44,202 +12,136 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 
-function title(card) {
-  return card.fields[state.catalog.titleField] || card.fileName;
+const deckCards = (design) => state.cards.filter((c) => c.design === design.id);
+const customText = (card) => state.custom[card.id] || '';
+const fullDeckSize = (design) => deckCards(design).reduce((n, c) => n + c.fields['In a deck'], 0);
+const pages = (n) => Math.ceil(n / (LAYOUT.cols * LAYOUT.rows));
+
+// Small renders for the page, as blob URLs.
+async function previewUrl(design, card, scale = 0.32) {
+  const canvas = await renderCard(design, card, { scale, customText: card ? customText(card) : '' });
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+  return URL.createObjectURL(blob);
 }
 
-function subtitle(card) {
-  return state.catalog.subtitleFields.map((f) => card.fields[f]).filter(Boolean).join(' · ');
-}
-
-function normalize(s) {
-  return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-}
-
-// ---- Search ----
-
-function runSearch() {
-  const terms = normalize($('search').value).split(/\s+/).filter(Boolean);
-  const active = Object.entries(state.filters).filter(([, v]) => v);
-  const multi = new Set(state.catalog.filters.filter((f) => f.multi).map((f) => f.column));
-  state.results = state.catalog.cards.filter((card) => {
-    for (const [col, val] of active) {
-      const v = String(card.fields[col] ?? '');
-      if (multi.has(col) ? !v.split(', ').includes(val) : v !== val) return false;
-    }
-    return terms.every((t) => card.haystack.includes(t));
+function setPreview(img, design, card, scale) {
+  previewUrl(design, card, scale).then((url) => {
+    if (img.src.startsWith('blob:')) URL.revokeObjectURL(img.src);
+    img.src = url;
   });
-  state.shown = 0;
-  $('grid').replaceChildren();
-  renderMore();
-  const n = state.results.length;
-  $('resultCount').textContent = `${n.toLocaleString()} card${n === 1 ? '' : 's'}`;
+  return img;
 }
 
-function renderMore() {
-  const grid = $('grid');
-  if (!state.results.length) {
-    grid.replaceChildren(el('div', { className: 'empty', textContent: 'No cards match that search.' }));
-  }
-  const next = state.results.slice(state.shown, state.shown + PAGE_SIZE);
-  grid.append(...next.map(cardTile));
-  state.shown += next.length;
-  $('moreButton').style.display = state.shown < state.results.length ? '' : 'none';
+// ---- Deck picker ----
+
+function renderDecks() {
+  const tiles = state.designs.map((d) => {
+    const tile = el('button', { className: 'deck-tile' },
+      setPreview(el('img', { alt: `${d.name} card back` }), d, null, 0.3),
+      el('div', { className: 'name', textContent: d.name }),
+      el('div', { className: 'sub', textContent: `${fullDeckSize(d)} cards · ${d.tagline || ''}` }));
+    tile.dataset.id = d.id;
+    tile.onclick = () => selectDeck(d.id);
+    return tile;
+  });
+  tiles.push(el('div', { className: 'deck-tile soon' }, el('div', { className: 'sub', textContent: 'More custom decks coming soon' })));
+  $('decks').replaceChildren(...tiles);
 }
 
-function cardTile(card) {
-  const img = setThumb(el('img', { className: 'thumb', alt: title(card) }), card);
-  img.dataset.card = card.id;
-  img.onclick = () => openViewer(card);
-  const tile = el('div', { className: 'card' },
-    el('div', { className: 'thumb-wrap' }, img, el('span', { className: 'thumb-glint' })),
-    el('div', { className: 'meta' },
-      el('div', { className: 'name', textContent: title(card) }),
-      el('div', { className: 'sub', textContent: subtitle(card) })),
-    el('div', { className: 'add-slot' }));
-  tile.dataset.id = card.id;
-  paintTile(tile);
-  return tile;
+function selectDeck(id) {
+  const design = state.designs.find((d) => d.id === id);
+  if (!design) return;
+  state.design = design;
+  history.replaceState(null, '', '#deck=' + id);
+  document.querySelectorAll('.deck-tile').forEach((t) => t.classList.toggle('active', t.dataset.id === id));
+  $('selected').hidden = false;
+  $('deckName').textContent = `${design.name} deck`;
+  $('deckSub').textContent = design.tagline || '';
+  renderPreviews();
+  paintPrintNote();
 }
 
-function paintTile(tile) {
-  const id = tile.dataset.id;
-  const qty = qtyOf(id);
-  if (Number(tile.dataset.qty || 0) === qty && tile.querySelector('.add')) return;
-  tile.classList.toggle('in-cart', qty > 0);
-  tile.dataset.qty = qty;
-  const control = qty
-    ? stepper(id, 'add', `${qty} in cart`)
-    : Object.assign(el('button', { className: 'add', textContent: 'Add to cart' }), { onclick: () => setQty(id, 1) });
-  tile.querySelector('.add-slot').replaceChildren(control);
+// ---- Previews ----
+
+const GROUPS = [
+  ['Number cards (0-9)', (c) => c.fields.Type === 'Number'],
+  ['Action cards', (c) => c.fields.Type === 'Action'],
+  ['Wild cards', (c) => c.fields.Type === 'Wild'],
+  ['Customizable wilds', (c) => c.fields.Type === 'Custom Wild'],
+];
+
+function renderPreviews() {
+  const design = state.design;
+  const cards = deckCards(design);
+  const sections = GROUPS.map(([name, test]) => {
+    const tiles = cards.filter(test).map((card) => {
+      const img = setPreview(el('img', { alt: card.fields.Name, loading: 'lazy' }), design, card);
+      const n = card.fields['In a deck'];
+      const tile = el('div', { className: 'preview' }, img,
+        el('div', { className: 'label' }, el('b', { textContent: card.fields.Name }), el('span', { textContent: `×${n}` })));
+      if (card.fields.Type === 'Custom Wild') {
+        // A house rule typed here is printed on the card; blank leaves it to write on by hand.
+        const box = el('textarea', { maxLength: 160, placeholder: 'Optional house rule (blank = write by hand)', value: customText(card) });
+        box.oninput = debounce(() => {
+          const text = box.value.trim();
+          if (text) state.custom[card.id] = text; else delete state.custom[card.id];
+          try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(state.custom)); } catch { /* not saved */ }
+          setPreview(img, design, card);
+        }, 350);
+        tile.append(box);
+      }
+      return tile;
+    });
+    return [el('h3', { className: 'group-title', textContent: name }), el('div', { className: 'previews' }, ...tiles)];
+  });
+  const back = el('div', { className: 'preview' }, setPreview(el('img', { alt: 'Card back' }), design, null),
+    el('div', { className: 'label' }, el('b', { textContent: 'Card back' })));
+  $('groups').replaceChildren(...sections.flat(), el('h3', { className: 'group-title', textContent: 'Card back' }), el('div', { className: 'previews' }, back));
 }
 
-// ---- Filters ----
+// ---- Export ----
 
-function buildFilters() {
-  const box = $('filters');
-  for (const f of state.catalog.filters) {
-    const select = el('select', {}, el('option', { value: '', textContent: 'All' }),
-      ...f.values.map((v) => el('option', { value: v, textContent: v })));
-    select.onchange = () => { state.filters[f.column] = select.value; runSearch(); };
-    box.append(el('label', {}, f.column, select));
-  }
+function printCards() {
+  const cards = deckCards(state.design);
+  return $('printSet').value === 'sample'
+    ? cards.filter((c) => c.fields.Type !== 'Custom Wild' || c.fields.Value === 'Custom 1')
+    : cards.flatMap((c) => Array(c.fields['In a deck']).fill(c));
 }
 
-// ---- Cart ----
-
-function saveCart() {
-  try { localStorage.setItem(CART_KEY, JSON.stringify([...state.cart])); } catch { /* not saved */ }
+function paintPrintNote() {
+  const n = printCards().length;
+  const p = pages(n);
+  const backs = $('backs').checked;
+  $('printNote').textContent = `${n} cards on ${p} page${p === 1 ? '' : 's'}${backs ? ` plus ${p} page${p === 1 ? '' : 's'} of card backs` : ''}. `
+    + 'Each page is 300 × 225 mm with 9 cards of 88 × 63 mm. Print at 100% / actual size.';
 }
 
-const qtyOf = (id) => state.cart.get(id) || 0;
-const cartTotal = () => [...state.cart.values()].reduce((a, b) => a + b, 0);
-
-function setQty(id, qty) {
-  if (qty > 0) state.cart.set(id, Math.min(qty, 99));
-  else state.cart.delete(id);
-  cartChanged();
-}
-
-// − n + buttons for changing how many copies of a card are in the cart.
-function stepper(id, className, label) {
-  const minus = el('button', { className: 'step', textContent: '−', title: 'One fewer' });
-  minus.onclick = () => setQty(id, qtyOf(id) - 1);
-  const plus = el('button', { className: 'step', textContent: '+', title: 'One more' });
-  plus.onclick = () => setQty(id, qtyOf(id) + 1);
-  return el('div', { className: `${className} stepper` }, minus, el('span', { className: 'count', textContent: label }), plus);
-}
-
-function cartChanged() {
-  saveCart();
-  $('cartCount').textContent = cartTotal();
-  document.querySelectorAll('.card').forEach(paintTile);
-  renderCart();
-  if (viewerCard) paintViewerButton();
-}
-
-function renderCart() {
-  const list = $('cartList');
-  const items = [...state.cart.keys()].map((id) => byId.get(id)).filter(Boolean);
-  const total = cartTotal();
-  if (!items.length) {
-    list.replaceChildren(el('div', { className: 'cart-empty', textContent: 'Your cart is empty. Click "Add to cart" on any card.' }));
-  } else {
-    list.replaceChildren(...items.map((card) => {
-      const remove = el('button', { className: 'remove', textContent: 'Remove' });
-      remove.onclick = () => setQty(card.id, 0);
-      const img = setThumb(el('img', { alt: '' }), card);
-      img.dataset.card = card.id;
-      img.onclick = () => openViewer(card);
-      return el('div', { className: 'cart-item' }, img,
-        el('div', { className: 'info' },
-          el('div', { textContent: title(card) }),
-          el('div', { className: 'sub', textContent: subtitle(card) })),
-        stepper(card.id, 'qty', String(qtyOf(card.id))),
-        remove);
-    }));
-  }
-  $('downloadButton').disabled = !items.length;
-  $('downloadButton').textContent = items.length ? `Download images (${items.length})` : 'Download images';
-  $('cartPdf').disabled = !items.length;
-  $('cartPdf').textContent = total ? `Make PDF (${total} card${total === 1 ? '' : 's'}, ${Math.ceil(total / 9)} page${total > 9 ? 's' : ''})` : 'Make PDF';
-}
-
-function openCart(open) {
-  $('cart').classList.toggle('open', open);
-  $('scrim').classList.toggle('show', open);
-}
-
-async function downloadCart() {
-  const btn = $('downloadButton');
+async function exportPdf() {
+  const btn = $('exportPdf');
+  const label = btn.textContent;
   btn.disabled = true;
-  btn.textContent = 'Saving...';
   try {
-    const ids = [...state.cart.keys()];
-    const zip = new JSZip();
-    const used = new Set();
-    for (let i = 0; i < ids.length; i++) {
-      btn.textContent = `Saving ${i + 1} of ${ids.length}...`;
-      const card = byId.get(ids[i]);
-      let name = safeName(card.fileName);
-      for (let n = 2; used.has(name.toLowerCase()); n++) name = `${safeName(card.fileName)} (${n})`;
-      used.add(name.toLowerCase());
-      zip.file(name + '.jpg', await cardJpeg(card));
-    }
-    btn.textContent = 'Zipping...';
-    saveBlob(await zip.generateAsync({ type: 'blob' }), `UNO Cards ${stamp()}.zip`);
-    toast(`Saved ${ids.length} card${ids.length === 1 ? '' : 's'} to your Downloads folder`);
+    const design = state.design;
+    const cards = printCards();
+    const blob = await makePdf(design, cards, {
+      outlines: $('outlines').checked,
+      backs: $('backs').checked,
+      customText,
+      onProgress: (msg) => { btn.textContent = msg; },
+    });
+    btn.textContent = 'Saving...';
+    const kind = $('printSet').value === 'sample' ? 'Test Print' : 'Deck';
+    saveBlob(blob, `UNO ${design.name} ${kind} ${stamp()}.pdf`);
+    toast(`Saved a PDF with ${cards.length} cards`);
   } catch (err) {
-    toast('Something went wrong saving the cards');
+    toast(`Something went wrong making the PDF. ${err?.message || err}`, 12000);
     console.error(err);
   }
-  renderCart();
+  btn.textContent = label;
+  btn.disabled = false;
 }
 
-// Full-size JPEGs so they open in any Windows program.
-async function cardJpeg(card) {
-  const bitmap = await loadBitmap(card);
-  const canvas = document.createElement('canvas');
-  canvas.width = bitmap.width;
-  canvas.height = bitmap.height;
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#fff';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(bitmap, 0, 0);
-  return new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.95));
-}
-
-// Full-size (734 x 1024) drawing of a card, or of a design's card back when card is null.
-async function loadBitmap(card, design = designOf(card)) {
-  const canvas = await renderCard(design, card, { customText: card ? customText(card) : '' });
-  const bitmap = await createImageBitmap(canvas);
-  canvas.width = canvas.height = 0;
-  return bitmap;
-}
-
-function safeName(s) {
-  return s.replace(/[<>:"/\\|?*\x00-\x1f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 150) || 'card';
-}
+// ---- Misc ----
 
 function stamp() {
   return new Date().toLocaleString('en-US', {
@@ -254,66 +156,6 @@ function saveBlob(blob, name) {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
-
-// ---- Viewer ----
-
-let viewerCard = null;
-
-function openViewer(card) {
-  viewerCard = card;
-  const img = $('viewerImage');
-  img.dataset.card = card.id;
-  img.src = '';
-  setThumb(img, card);
-  loadBitmap(card).then(async (bitmap) => {
-    if (viewerCard !== card) return;
-    const c = Object.assign(document.createElement('canvas'), { width: bitmap.width, height: bitmap.height });
-    c.getContext('2d').drawImage(bitmap, 0, 0);
-    img.src = c.toDataURL('image/png');
-  });
-  $('viewerTitle').textContent = title(card);
-  const dl = $('viewerFields');
-  dl.replaceChildren();
-  for (const col of state.catalog.columns) {
-    const v = card.fields[col];
-    if (v === undefined || v === '' || col === state.catalog.titleField) continue;
-    dl.append(el('dt', { textContent: col }), el('dd', { textContent: col === 'In a deck' ? `${v} cop${v === 1 ? 'y' : 'ies'}` : v }));
-  }
-  // Customizable wilds: type a house rule to print on the card, or leave it blank to write on by hand.
-  const isCustom = card.fields.Type === 'Custom Wild';
-  $('viewerCustom').style.display = isCustom ? '' : 'none';
-  if (isCustom) $('viewerCustomText').value = customText(card);
-  paintViewerButton();
-  $('viewer').classList.add('open');
-}
-
-function saveCustomText() {
-  const card = viewerCard;
-  if (!card) return;
-  const text = $('viewerCustomText').value.trim();
-  if (text) state.custom[card.id] = text; else delete state.custom[card.id];
-  try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(state.custom)); } catch { /* not saved */ }
-  refreshThumb(card);
-  loadBitmap(card).then((bitmap) => {
-    if (viewerCard !== card) return;
-    const c = Object.assign(document.createElement('canvas'), { width: bitmap.width, height: bitmap.height });
-    c.getContext('2d').drawImage(bitmap, 0, 0);
-    $('viewerImage').src = c.toDataURL('image/png');
-  });
-}
-
-function paintViewerButton() {
-  const qty = qtyOf(viewerCard.id);
-  $('viewerCartButton').textContent = qty ? `Add another (${qty} in cart)` : 'Add to cart';
-}
-
-function closeViewer() {
-  $('viewer').classList.remove('open');
-  $('viewerImage').src = '';
-  viewerCard = null;
-}
-
-// ---- Misc ----
 
 let toastTimer;
 function toast(msg, ms = 3500) {
@@ -330,56 +172,20 @@ function debounce(fn, ms) {
 }
 
 async function init() {
-  const [catalog, designList] = await Promise.all([
+  const [catalog, designs] = await Promise.all([
     fetch('data/cards.json').then((r) => r.json()),
     fetch('data/designs.json').then((r) => r.json()),
   ]);
-  state.catalog = catalog;
-  designs = new Map(designList.map((d) => [d.id, d]));
+  state.cards = catalog.cards;
+  state.designs = designs;
   try { state.custom = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '{}'); } catch { /* none saved */ }
-  for (const card of state.catalog.cards) {
-    card.haystack = normalize(Object.values(card.fields).join(' ') + ' ' + card.fileName);
-    byId.set(card.id, card);
-  }
-  try {
-    // Older carts were a plain list of ids; newer ones are [id, copies] pairs.
-    for (const item of JSON.parse(localStorage.getItem(CART_KEY) || '[]')) {
-      const [id, qty] = Array.isArray(item) ? item : [item, 1];
-      if (byId.has(id) && qty > 0) state.cart.set(id, qty);
-    }
-  } catch { /* start with an empty cart */ }
-
-  buildFilters();
-  $('search').oninput = debounce(runSearch, 150);
-  $('moreButton').onclick = renderMore;
-  $('clearFiltersButton').onclick = () => {
-    $('search').value = '';
-    state.filters = {};
-    document.querySelectorAll('#filters select').forEach((s) => { s.value = ''; });
-    runSearch();
-  };
-  // Each card goes in as many times as it appears in a real deck (two of most numbers, four wilds...).
-  $('addAllButton').onclick = () => {
-    state.results.forEach((c) => { if (!state.cart.has(c.id)) state.cart.set(c.id, c.fields['In a deck'] || 1); });
-    cartChanged();
-    toast(`Cart now has ${cartTotal()} cards`);
-  };
-  $('cartButton').onclick = () => openCart(true);
-  $('closeCart').onclick = () => openCart(false);
-  $('scrim').onclick = () => openCart(false);
-  $('clearCart').onclick = () => { state.cart.clear(); cartChanged(); };
-  $('downloadButton').onclick = downloadCart;
-  $('closeViewer').onclick = closeViewer;
-  $('viewer').onclick = (e) => { if (e.target === $('viewer')) closeViewer(); };
-  $('viewerCustomText').oninput = debounce(saveCustomText, 400);
-  $('viewerCartButton').onclick = () => setQty(viewerCard.id, qtyOf(viewerCard.id) + 1);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { closeViewer(); openCart(false); openDeck(false); }
-  });
-  initDeck();
-
-  cartChanged();
-  runSearch();
+  renderDecks();
+  $('exportPdf').onclick = exportPdf;
+  $('printSet').onchange = paintPrintNote;
+  $('backs').onchange = paintPrintNote;
+  // Open the deck in the link (#deck=okc), or the only deck when there is just one.
+  const m = location.hash.match(/deck=([\w-]+)/);
+  selectDeck(m && designs.some((d) => d.id === m[1]) ? m[1] : designs[0].id);
 }
 
 init();

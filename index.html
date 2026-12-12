@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#0b0b0b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lilita+One&family=Nunito:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Fredoka:wght@500;600;700&family=Lilita+One&family=Nunito:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <div class="sky" aria-hidden="true">
@@ -43,101 +43,39 @@
         <span class="brand-sub">Deck Designer</span>
       </div>
     </div>
-    <div class="search">
-      <input id="search" type="search" placeholder="Search cards: red 7, skip, wild, draw two..." autofocus>
-    </div>
-    <button id="deckButton" class="secondary deck-button"><span class="btn-icon" aria-hidden="true">Δ</span> Deck to PDF</button>
-    <button id="cartButton" class="cart-button"><span class="btn-icon" aria-hidden="true">❖</span> Cart <span id="cartCount" class="badge">0</span></button>
+    <span class="tagline">Pick a custom deck, preview it, print it.</span>
   </header>
   <div class="energy-band" aria-hidden="true"></div>
 
-  <div class="filters" id="filters"></div>
-
   <main>
-    <div class="results-bar">
-      <span id="resultCount"></span>
-      <div class="results-actions">
-        <button id="addAllButton" class="link-button">Add all shown to cart</button>
-        <button id="clearFiltersButton" class="link-button">Clear search</button>
+    <h2 class="section-title">Choose a deck</h2>
+    <div id="decks" class="decks"></div>
+
+    <section id="selected" hidden>
+      <div class="export">
+        <div class="grow">
+          <h2 id="deckName"></h2>
+          <div id="deckSub" class="sub"></div>
+        </div>
+        <label class="check">Print
+          <select id="printSet">
+            <option value="full">Full deck</option>
+            <option value="sample">One of each (test print)</option>
+          </select>
+        </label>
+        <label class="check"><input id="outlines" type="checkbox"> Thin cut lines</label>
+        <label class="check"><input id="backs" type="checkbox" checked> Card backs (double-sided)</label>
+        <button id="exportPdf" class="primary">Export PDF</button>
       </div>
-    </div>
-    <div id="grid" class="grid"></div>
-    <div class="more"><button id="moreButton" class="secondary">Show more cards</button></div>
+      <p id="printNote" class="note"></p>
+      <div id="groups"></div>
+    </section>
   </main>
-
-  <aside id="cart" class="cart" aria-hidden="true">
-    <div class="cart-head">
-      <h2>Your cart</h2>
-      <button id="closeCart" class="icon-button" title="Close">✕</button>
-    </div>
-    <div id="cartList" class="cart-list"></div>
-    <div class="cart-foot">
-      <button id="cartPdf" class="primary pdf-button">Make PDF</button>
-      <label class="check"><input id="cartOutlines" type="checkbox"> Draw thin cut lines around each card</label>
-      <label class="check"><input id="cartBacks" type="checkbox"> Add card backs (print double-sided)</label>
-      <div class="cart-foot-row">
-        <button id="clearCart" class="secondary">Empty cart</button>
-        <button id="downloadButton" class="secondary">Download images</button>
-      </div>
-    </div>
-  </aside>
-  <div id="scrim" class="scrim"></div>
-
-  <div id="viewer" class="viewer" aria-hidden="true">
-    <div class="viewer-body">
-      <button id="closeViewer" class="icon-button viewer-close" title="Close">✕</button>
-      <img id="viewerImage" alt="">
-      <div class="viewer-info">
-        <h2 id="viewerTitle"></h2>
-        <dl id="viewerFields"></dl>
-        <div id="viewerCustom" class="viewer-custom">
-          <label for="viewerCustomText">House rule printed on this card</label>
-          <textarea id="viewerCustomText" rows="4" maxlength="160" placeholder="Leave blank to write on it by hand"></textarea>
-        </div>
-        <button id="viewerCartButton" class="primary"></button>
-      </div>
-    </div>
-  </div>
-
-  <div id="deck" class="deck" aria-hidden="true">
-    <div class="deck-body">
-      <div class="deck-head">
-        <h2>Print a deck</h2>
-        <button id="closeDeck" class="icon-button" title="Close">✕</button>
-      </div>
-      <div class="deck-main">
-        <div class="deck-input">
-          <div class="deck-presets-wrap">
-            <span class="deck-presets-label">Ready-made decks</span>
-            <div id="deckPresets" class="deck-presets"></div>
-            <div id="deckPresetInfo" class="deck-preset-info"></div>
-          </div>
-          <label class="deck-design">Deck design <select id="deckDesign"></select></label>
-          <label for="deckText">Card list, one per line with how many copies</label>
-          <textarea id="deckText" spellcheck="false" placeholder="Red:&#10;1 Red 0&#10;2 Red 7&#10;2 Red Skip&#10;2 Red Draw Two&#10;Wilds:&#10;4 Wild&#10;4 Wild Draw Four&#10;1 Custom Wild 1"></textarea>
-          <button id="deckFind" class="secondary">Find cards</button>
-          <p class="deck-help">Pick a ready-made deck above or write your own list. Type house rules for the customizable wilds by clicking the card. Use the menu next to a card to swap it for another.</p>
-        </div>
-        <div class="deck-list-wrap">
-          <div id="deckSummary" class="deck-summary"></div>
-          <div id="deckList" class="deck-list"></div>
-        </div>
-      </div>
-      <div class="deck-foot">
-        <label class="check"><input id="deckOutlines" type="checkbox"> Draw thin cut lines around each card</label>
-        <label class="check"><input id="deckBacks" type="checkbox"> Add card backs (print double-sided)</label>
-        <span class="deck-note">Prints on a 300 × 225 mm page, 9 cards per page. Print at 100% / actual size.</span>
-        <button id="deckPdf" class="primary" disabled>Make PDF</button>
-      </div>
-    </div>
-  </div>
 
   <div id="toast" class="toast"></div>
   <script src="vendor/jspdf.umd.min.js"></script>
-  <script src="vendor/jszip.min.js"></script>
-  <script src="art.js?v=1"></script>
-  <script src="app.js?v=1"></script>
-  <script src="deck.js?v=1"></script>
-  <script src="magic.js?v=1"></script>
+  <script src="art.js?v=2"></script>
+  <script src="pdf.js?v=2"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
