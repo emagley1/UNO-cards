@@ -1,19 +1,87 @@
 [
  {
-  "id": "okc-blazers",
-  "name": "OKC Blazers",
-  "logo": { "line1": "OKC", "line2": "BLAZERS" },
+  "id": "okc",
+  "name": "OKC",
+  "logo": {
+   "text": "OKC",
+   "font": "Anton",
+   "tailMid": "#ffc20e",
+   "tailCore": "#e8401c"
+  },
   "font": "Lilita One",
   "ink": "#111111",
-  "flame": ["#d7192b", "#ffc20e", "#ffffff"],
-  "logoFill": ["#ffe066", "#ffc20e", "#e09600"],
+  "flame": [
+   "#d7192b",
+   "#ffc20e",
+   "#ffffff"
+  ],
+  "logoFill": [
+   "#ffe066",
+   "#ffc20e",
+   "#e09600"
+  ],
   "backFill": "#111111",
   "suits": [
-   { "name": "Yellow", "base": "#ffc20e", "light": "#ffe066", "dark": "#d99000", "oval": "#ffd23f", "streaks": ["#d7192b", "#111111", "#ffffff"] },
-   { "name": "Red", "base": "#d7192b", "light": "#f2434f", "dark": "#8e0e18", "oval": "#e5303d", "streaks": ["#ffc20e", "#111111", "#ffffff"] },
-   { "name": "Black", "base": "#171717", "light": "#2e2e2e", "dark": "#050505", "oval": "#222222", "streaks": ["#d7192b", "#ffc20e", "#ffffff"] },
-   { "name": "White", "base": "#f2f2ef", "light": "#ffffff", "dark": "#c4c4c0", "oval": "#fbfbf9", "streaks": ["#d7192b", "#ffc20e", "#111111"] }
+   {
+    "name": "Yellow",
+    "base": "#ffc20e",
+    "light": "#ffe066",
+    "dark": "#d99000",
+    "oval": "#ffd23f",
+    "streaks": [
+     "#d7192b",
+     "#111111",
+     "#ffffff"
+    ]
+   },
+   {
+    "name": "Red",
+    "base": "#d7192b",
+    "light": "#f2434f",
+    "dark": "#8e0e18",
+    "oval": "#e5303d",
+    "streaks": [
+     "#ffc20e",
+     "#111111",
+     "#ffffff"
+    ]
+   },
+   {
+    "name": "Black",
+    "base": "#171717",
+    "light": "#2e2e2e",
+    "dark": "#050505",
+    "oval": "#222222",
+    "streaks": [
+     "#d7192b",
+     "#ffc20e",
+     "#ffffff"
+    ]
+   },
+   {
+    "name": "White",
+    "base": "#f2f2ef",
+    "light": "#ffffff",
+    "dark": "#c4c4c0",
+    "oval": "#fbfbf9",
+    "streaks": [
+     "#d7192b",
+     "#ffc20e",
+     "#111111"
+    ]
+   }
   ],
-  "wild": { "base": "#171717", "light": "#2e2e2e", "dark": "#050505", "oval": "#222222", "streaks": ["#d7192b", "#ffc20e", "#ffffff"] }
+  "wild": {
+   "base": "#171717",
+   "light": "#2e2e2e",
+   "dark": "#050505",
+   "oval": "#222222",
+   "streaks": [
+    "#d7192b",
+    "#ffc20e",
+    "#ffffff"
+   ]
+  },
+  "tagline": "Black, red, gold and white with flame streaks and the OKC fireball logo"
  }
 ]

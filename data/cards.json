@@ -16,7 +16,7 @@
   {
    "column": "Design",
    "values": [
-    "OKC Blazers"
+    "OKC"
    ]
   },
   {
@@ -41,12 +41,12 @@
  ],
  "cards": [
   {
-   "id": "okc-blazers-yellow-0",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Yellow 0",
+   "id": "okc-yellow-0",
+   "design": "okc",
+   "fileName": "OKC - Yellow 0",
    "fields": {
     "Name": "Yellow 0",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Yellow",
     "Type": "Number",
     "Value": "0",
@@ -54,12 +54,12 @@
    }
   },
   {
-   "id": "okc-blazers-yellow-1",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Yellow 1",
+   "id": "okc-yellow-1",
+   "design": "okc",
+   "fileName": "OKC - Yellow 1",
    "fields": {
     "Name": "Yellow 1",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Yellow",
     "Type": "Number",
     "Value": "1",
@@ -67,12 +67,12 @@
    }
   },
   {
-   "id": "okc-blazers-yellow-2",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Yellow 2",
+   "id": "okc-yellow-2",
+   "design": "okc",
+   "fileName": "OKC - Yellow 2",
    "fields": {
     "Name": "Yellow 2",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Yellow",
     "Type": "Number",
     "Value": "2",
@@ -80,12 +80,12 @@
    }
   },
   {
-   "id": "okc-blazers-yellow-3",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Yellow 3",
+   "id": "okc-yellow-3",
+   "design": "okc",
+   "fileName": "OKC - Yellow 3",
    "fields": {
     "Name": "Yellow 3",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Yellow",
     "Type": "Number",
     "Value": "3",
@@ -93,12 +93,12 @@
    }
   },
   {
-   "id": "okc-blazers-yellow-4",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Yellow 4",
+   "id": "okc-yellow-4",
+   "design": "okc",
+   "fileName": "OKC - Yellow 4",
    "fields": {
     "Name": "Yellow 4",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Yellow",
     "Type": "Number",
     "Value": "4",
@@ -106,12 +106,12 @@
    }
   },
   {
-   "id": "okc-blazers-yellow-5",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Yellow 5",
+   "id": "okc-yellow-5",
+   "design": "okc",
+   "fileName": "OKC - Yellow 5",
    "fields": {
     "Name": "Yellow 5",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Yellow",
     "Type": "Number",
     "Value": "5",
@@ -119,12 +119,12 @@
    }
   },
   {
-   "id": "okc-blazers-yellow-6",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Yellow 6",
+   "id": "okc-yellow-6",
+   "design": "okc",
+   "fileName": "OKC - Yellow 6",
    "fields": {
     "Name": "Yellow 6",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Yellow",
     "Type": "Number",
     "Value": "6",
@@ -132,12 +132,12 @@
    }
   },
   {
-   "id": "okc-blazers-yellow-7",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Yellow 7",
+   "id": "okc-yellow-7",
+   "design": "okc",
+   "fileName": "OKC - Yellow 7",
    "fields": {
     "Name": "Yellow 7",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Yellow",
     "Type": "Number",
     "Value": "7",
@@ -145,12 +145,12 @@
    }
   },
   {
-   "id": "okc-blazers-yellow-8",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Yellow 8",
+   "id": "okc-yellow-8",
+   "design": "okc",
+   "fileName": "OKC - Yellow 8",
    "fields": {
     "Name": "Yellow 8",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Yellow",
     "Type": "Number",
     "Value": "8",
@@ -158,12 +158,12 @@
    }
   },
   {
-   "id": "okc-blazers-yellow-9",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Yellow 9",
+   "id": "okc-yellow-9",
+   "design": "okc",
+   "fileName": "OKC - Yellow 9",
    "fields": {
     "Name": "Yellow 9",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Yellow",
     "Type": "Number",
     "Value": "9",
@@ -171,12 +171,12 @@
    }
   },
   {
-   "id": "okc-blazers-yellow-skip",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Yellow Skip",
+   "id": "okc-yellow-skip",
+   "design": "okc",
+   "fileName": "OKC - Yellow Skip",
    "fields": {
     "Name": "Yellow Skip",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Yellow",
     "Type": "Action",
     "Value": "Skip",
@@ -184,12 +184,12 @@
    }
   },
   {
-   "id": "okc-blazers-yellow-reverse",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Yellow Reverse",
+   "id": "okc-yellow-reverse",
+   "design": "okc",
+   "fileName": "OKC - Yellow Reverse",
    "fields": {
     "Name": "Yellow Reverse",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Yellow",
     "Type": "Action",
     "Value": "Reverse",
@@ -197,12 +197,12 @@
    }
   },
   {
-   "id": "okc-blazers-yellow-draw-two",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Yellow Draw Two",
+   "id": "okc-yellow-draw-two",
+   "design": "okc",
+   "fileName": "OKC - Yellow Draw Two",
    "fields": {
     "Name": "Yellow Draw Two",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Yellow",
     "Type": "Action",
     "Value": "Draw Two",
@@ -210,12 +210,12 @@
    }
   },
   {
-   "id": "okc-blazers-red-0",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Red 0",
+   "id": "okc-red-0",
+   "design": "okc",
+   "fileName": "OKC - Red 0",
    "fields": {
     "Name": "Red 0",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Red",
     "Type": "Number",
     "Value": "0",
@@ -223,12 +223,12 @@
    }
   },
   {
-   "id": "okc-blazers-red-1",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Red 1",
+   "id": "okc-red-1",
+   "design": "okc",
+   "fileName": "OKC - Red 1",
    "fields": {
     "Name": "Red 1",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Red",
     "Type": "Number",
     "Value": "1",
@@ -236,12 +236,12 @@
    }
   },
   {
-   "id": "okc-blazers-red-2",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Red 2",
+   "id": "okc-red-2",
+   "design": "okc",
+   "fileName": "OKC - Red 2",
    "fields": {
     "Name": "Red 2",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Red",
     "Type": "Number",
     "Value": "2",
@@ -249,12 +249,12 @@
    }
   },
   {
-   "id": "okc-blazers-red-3",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Red 3",
+   "id": "okc-red-3",
+   "design": "okc",
+   "fileName": "OKC - Red 3",
    "fields": {
     "Name": "Red 3",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Red",
     "Type": "Number",
     "Value": "3",
@@ -262,12 +262,12 @@
    }
   },
   {
-   "id": "okc-blazers-red-4",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Red 4",
+   "id": "okc-red-4",
+   "design": "okc",
+   "fileName": "OKC - Red 4",
    "fields": {
     "Name": "Red 4",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Red",
     "Type": "Number",
     "Value": "4",
@@ -275,12 +275,12 @@
    }
   },
   {
-   "id": "okc-blazers-red-5",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Red 5",
+   "id": "okc-red-5",
+   "design": "okc",
+   "fileName": "OKC - Red 5",
    "fields": {
     "Name": "Red 5",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Red",
     "Type": "Number",
     "Value": "5",
@@ -288,12 +288,12 @@
    }
   },
   {
-   "id": "okc-blazers-red-6",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Red 6",
+   "id": "okc-red-6",
+   "design": "okc",
+   "fileName": "OKC - Red 6",
    "fields": {
     "Name": "Red 6",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Red",
     "Type": "Number",
     "Value": "6",
@@ -301,12 +301,12 @@
    }
   },
   {
-   "id": "okc-blazers-red-7",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Red 7",
+   "id": "okc-red-7",
+   "design": "okc",
+   "fileName": "OKC - Red 7",
    "fields": {
     "Name": "Red 7",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Red",
     "Type": "Number",
     "Value": "7",
@@ -314,12 +314,12 @@
    }
   },
   {
-   "id": "okc-blazers-red-8",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Red 8",
+   "id": "okc-red-8",
+   "design": "okc",
+   "fileName": "OKC - Red 8",
    "fields": {
     "Name": "Red 8",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Red",
     "Type": "Number",
     "Value": "8",
@@ -327,12 +327,12 @@
    }
   },
   {
-   "id": "okc-blazers-red-9",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Red 9",
+   "id": "okc-red-9",
+   "design": "okc",
+   "fileName": "OKC - Red 9",
    "fields": {
     "Name": "Red 9",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Red",
     "Type": "Number",
     "Value": "9",
@@ -340,12 +340,12 @@
    }
   },
   {
-   "id": "okc-blazers-red-skip",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Red Skip",
+   "id": "okc-red-skip",
+   "design": "okc",
+   "fileName": "OKC - Red Skip",
    "fields": {
     "Name": "Red Skip",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Red",
     "Type": "Action",
     "Value": "Skip",
@@ -353,12 +353,12 @@
    }
   },
   {
-   "id": "okc-blazers-red-reverse",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Red Reverse",
+   "id": "okc-red-reverse",
+   "design": "okc",
+   "fileName": "OKC - Red Reverse",
    "fields": {
     "Name": "Red Reverse",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Red",
     "Type": "Action",
     "Value": "Reverse",
@@ -366,12 +366,12 @@
    }
   },
   {
-   "id": "okc-blazers-red-draw-two",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Red Draw Two",
+   "id": "okc-red-draw-two",
+   "design": "okc",
+   "fileName": "OKC - Red Draw Two",
    "fields": {
     "Name": "Red Draw Two",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Red",
     "Type": "Action",
     "Value": "Draw Two",
@@ -379,12 +379,12 @@
    }
   },
   {
-   "id": "okc-blazers-black-0",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Black 0",
+   "id": "okc-black-0",
+   "design": "okc",
+   "fileName": "OKC - Black 0",
    "fields": {
     "Name": "Black 0",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Black",
     "Type": "Number",
     "Value": "0",
@@ -392,12 +392,12 @@
    }
   },
   {
-   "id": "okc-blazers-black-1",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Black 1",
+   "id": "okc-black-1",
+   "design": "okc",
+   "fileName": "OKC - Black 1",
    "fields": {
     "Name": "Black 1",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Black",
     "Type": "Number",
     "Value": "1",
@@ -405,12 +405,12 @@
    }
   },
   {
-   "id": "okc-blazers-black-2",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Black 2",
+   "id": "okc-black-2",
+   "design": "okc",
+   "fileName": "OKC - Black 2",
    "fields": {
     "Name": "Black 2",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Black",
     "Type": "Number",
     "Value": "2",
@@ -418,12 +418,12 @@
    }
   },
   {
-   "id": "okc-blazers-black-3",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Black 3",
+   "id": "okc-black-3",
+   "design": "okc",
+   "fileName": "OKC - Black 3",
    "fields": {
     "Name": "Black 3",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Black",
     "Type": "Number",
     "Value": "3",
@@ -431,12 +431,12 @@
    }
   },
   {
-   "id": "okc-blazers-black-4",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Black 4",
+   "id": "okc-black-4",
+   "design": "okc",
+   "fileName": "OKC - Black 4",
    "fields": {
     "Name": "Black 4",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Black",
     "Type": "Number",
     "Value": "4",
@@ -444,12 +444,12 @@
    }
   },
   {
-   "id": "okc-blazers-black-5",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Black 5",
+   "id": "okc-black-5",
+   "design": "okc",
+   "fileName": "OKC - Black 5",
    "fields": {
     "Name": "Black 5",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Black",
     "Type": "Number",
     "Value": "5",
@@ -457,12 +457,12 @@
    }
   },
   {
-   "id": "okc-blazers-black-6",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Black 6",
+   "id": "okc-black-6",
+   "design": "okc",
+   "fileName": "OKC - Black 6",
    "fields": {
     "Name": "Black 6",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Black",
     "Type": "Number",
     "Value": "6",
@@ -470,12 +470,12 @@
    }
   },
   {
-   "id": "okc-blazers-black-7",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Black 7",
+   "id": "okc-black-7",
+   "design": "okc",
+   "fileName": "OKC - Black 7",
    "fields": {
     "Name": "Black 7",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Black",
     "Type": "Number",
     "Value": "7",
@@ -483,12 +483,12 @@
    }
   },
   {
-   "id": "okc-blazers-black-8",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Black 8",
+   "id": "okc-black-8",
+   "design": "okc",
+   "fileName": "OKC - Black 8",
    "fields": {
     "Name": "Black 8",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Black",
     "Type": "Number",
     "Value": "8",
@@ -496,12 +496,12 @@
    }
   },
   {
-   "id": "okc-blazers-black-9",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Black 9",
+   "id": "okc-black-9",
+   "design": "okc",
+   "fileName": "OKC - Black 9",
    "fields": {
     "Name": "Black 9",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Black",
     "Type": "Number",
     "Value": "9",
@@ -509,12 +509,12 @@
    }
   },
   {
-   "id": "okc-blazers-black-skip",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Black Skip",
+   "id": "okc-black-skip",
+   "design": "okc",
+   "fileName": "OKC - Black Skip",
    "fields": {
     "Name": "Black Skip",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Black",
     "Type": "Action",
     "Value": "Skip",
@@ -522,12 +522,12 @@
    }
   },
   {
-   "id": "okc-blazers-black-reverse",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Black Reverse",
+   "id": "okc-black-reverse",
+   "design": "okc",
+   "fileName": "OKC - Black Reverse",
    "fields": {
     "Name": "Black Reverse",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Black",
     "Type": "Action",
     "Value": "Reverse",
@@ -535,12 +535,12 @@
    }
   },
   {
-   "id": "okc-blazers-black-draw-two",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Black Draw Two",
+   "id": "okc-black-draw-two",
+   "design": "okc",
+   "fileName": "OKC - Black Draw Two",
    "fields": {
     "Name": "Black Draw Two",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Black",
     "Type": "Action",
     "Value": "Draw Two",
@@ -548,12 +548,12 @@
    }
   },
   {
-   "id": "okc-blazers-white-0",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - White 0",
+   "id": "okc-white-0",
+   "design": "okc",
+   "fileName": "OKC - White 0",
    "fields": {
     "Name": "White 0",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "White",
     "Type": "Number",
     "Value": "0",
@@ -561,12 +561,12 @@
    }
   },
   {
-   "id": "okc-blazers-white-1",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - White 1",
+   "id": "okc-white-1",
+   "design": "okc",
+   "fileName": "OKC - White 1",
    "fields": {
     "Name": "White 1",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "White",
     "Type": "Number",
     "Value": "1",
@@ -574,12 +574,12 @@
    }
   },
   {
-   "id": "okc-blazers-white-2",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - White 2",
+   "id": "okc-white-2",
+   "design": "okc",
+   "fileName": "OKC - White 2",
    "fields": {
     "Name": "White 2",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "White",
     "Type": "Number",
     "Value": "2",
@@ -587,12 +587,12 @@
    }
   },
   {
-   "id": "okc-blazers-white-3",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - White 3",
+   "id": "okc-white-3",
+   "design": "okc",
+   "fileName": "OKC - White 3",
    "fields": {
     "Name": "White 3",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "White",
     "Type": "Number",
     "Value": "3",
@@ -600,12 +600,12 @@
    }
   },
   {
-   "id": "okc-blazers-white-4",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - White 4",
+   "id": "okc-white-4",
+   "design": "okc",
+   "fileName": "OKC - White 4",
    "fields": {
     "Name": "White 4",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "White",
     "Type": "Number",
     "Value": "4",
@@ -613,12 +613,12 @@
    }
   },
   {
-   "id": "okc-blazers-white-5",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - White 5",
+   "id": "okc-white-5",
+   "design": "okc",
+   "fileName": "OKC - White 5",
    "fields": {
     "Name": "White 5",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "White",
     "Type": "Number",
     "Value": "5",
@@ -626,12 +626,12 @@
    }
   },
   {
-   "id": "okc-blazers-white-6",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - White 6",
+   "id": "okc-white-6",
+   "design": "okc",
+   "fileName": "OKC - White 6",
    "fields": {
     "Name": "White 6",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "White",
     "Type": "Number",
     "Value": "6",
@@ -639,12 +639,12 @@
    }
   },
   {
-   "id": "okc-blazers-white-7",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - White 7",
+   "id": "okc-white-7",
+   "design": "okc",
+   "fileName": "OKC - White 7",
    "fields": {
     "Name": "White 7",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "White",
     "Type": "Number",
     "Value": "7",
@@ -652,12 +652,12 @@
    }
   },
   {
-   "id": "okc-blazers-white-8",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - White 8",
+   "id": "okc-white-8",
+   "design": "okc",
+   "fileName": "OKC - White 8",
    "fields": {
     "Name": "White 8",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "White",
     "Type": "Number",
     "Value": "8",
@@ -665,12 +665,12 @@
    }
   },
   {
-   "id": "okc-blazers-white-9",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - White 9",
+   "id": "okc-white-9",
+   "design": "okc",
+   "fileName": "OKC - White 9",
    "fields": {
     "Name": "White 9",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "White",
     "Type": "Number",
     "Value": "9",
@@ -678,12 +678,12 @@
    }
   },
   {
-   "id": "okc-blazers-white-skip",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - White Skip",
+   "id": "okc-white-skip",
+   "design": "okc",
+   "fileName": "OKC - White Skip",
    "fields": {
     "Name": "White Skip",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "White",
     "Type": "Action",
     "Value": "Skip",
@@ -691,12 +691,12 @@
    }
   },
   {
-   "id": "okc-blazers-white-reverse",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - White Reverse",
+   "id": "okc-white-reverse",
+   "design": "okc",
+   "fileName": "OKC - White Reverse",
    "fields": {
     "Name": "White Reverse",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "White",
     "Type": "Action",
     "Value": "Reverse",
@@ -704,12 +704,12 @@
    }
   },
   {
-   "id": "okc-blazers-white-draw-two",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - White Draw Two",
+   "id": "okc-white-draw-two",
+   "design": "okc",
+   "fileName": "OKC - White Draw Two",
    "fields": {
     "Name": "White Draw Two",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "White",
     "Type": "Action",
     "Value": "Draw Two",
@@ -717,12 +717,12 @@
    }
   },
   {
-   "id": "okc-blazers-wild",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Wild",
+   "id": "okc-wild",
+   "design": "okc",
+   "fileName": "OKC - Wild",
    "fields": {
     "Name": "Wild",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Wild",
     "Type": "Wild",
     "Value": "Wild",
@@ -730,12 +730,12 @@
    }
   },
   {
-   "id": "okc-blazers-wild-draw-four",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Wild Draw Four",
+   "id": "okc-wild-draw-four",
+   "design": "okc",
+   "fileName": "OKC - Wild Draw Four",
    "fields": {
     "Name": "Wild Draw Four",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Wild",
     "Type": "Wild",
     "Value": "Wild Draw Four",
@@ -743,12 +743,12 @@
    }
   },
   {
-   "id": "okc-blazers-custom-wild-1",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Custom Wild 1",
+   "id": "okc-custom-wild-1",
+   "design": "okc",
+   "fileName": "OKC - Custom Wild 1",
    "fields": {
     "Name": "Custom Wild 1",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Wild",
     "Type": "Custom Wild",
     "Value": "Custom 1",
@@ -756,12 +756,12 @@
    }
   },
   {
-   "id": "okc-blazers-custom-wild-2",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Custom Wild 2",
+   "id": "okc-custom-wild-2",
+   "design": "okc",
+   "fileName": "OKC - Custom Wild 2",
    "fields": {
     "Name": "Custom Wild 2",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Wild",
     "Type": "Custom Wild",
     "Value": "Custom 2",
@@ -769,12 +769,12 @@
    }
   },
   {
-   "id": "okc-blazers-custom-wild-3",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Custom Wild 3",
+   "id": "okc-custom-wild-3",
+   "design": "okc",
+   "fileName": "OKC - Custom Wild 3",
    "fields": {
     "Name": "Custom Wild 3",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Wild",
     "Type": "Custom Wild",
     "Value": "Custom 3",
@@ -782,12 +782,12 @@
    }
   },
   {
-   "id": "okc-blazers-custom-wild-4",
-   "design": "okc-blazers",
-   "fileName": "OKC Blazers - Custom Wild 4",
+   "id": "okc-custom-wild-4",
+   "design": "okc",
+   "fileName": "OKC - Custom Wild 4",
    "fields": {
     "Name": "Custom Wild 4",
-    "Design": "OKC Blazers",
+    "Design": "OKC",
     "Color": "Wild",
     "Type": "Custom Wild",
     "Value": "Custom 4",

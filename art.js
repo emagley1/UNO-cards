@@ -4,7 +4,7 @@
 
 const ART = { W: 734, H: 1024, border: 30, radius: 40 };
 
-// Same seed → same flames, so a card looks identical in the grid, the viewer and the PDF.
+// Same seed, same flames, so a card looks identical in the grid, the viewer and the PDF.
 function seeded(str) {
   let h = 1779033703 ^ str.length;
   for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 3432918353), h = (h << 13) | (h >>> 19);
@@ -240,40 +240,97 @@ function wildPip(ctx, design, s) {
   ctx.stroke();
 }
 
-// ---- Team roundel ----
+// ---- Team logo: a flaming yellow ball with OKC across it, trailing a comet tail to the left ----
 
-function roundel(ctx, design, cx, cy, r, rnd, { trail = true, tilt = -0.08 } = {}) {
+// Horizontal spikes for the comet tail and the black fire inside the ball.
+function spikes(ctx, rnd, { x, ang, ys, len, w, scale = 1 }) {
+  ys.forEach((y, i) => {
+    const L = len(i, y) * scale;
+    streakPath(ctx, x, y, ang, L, w(i, y) * scale, rnd);
+    ctx.fill();
+  });
+}
+
+function logo(ctx, design, cx, cy, r, { tilt = -0.14 } = {}) {
+  const L = design.logo;
+  const ink = design.ink;
   ctx.save();
   ctx.translate(cx, cy);
   ctx.rotate(tilt);
-  if (trail) {
-    flames(ctx, rnd, { x: -r * 0.55, y: 0, ang: Math.PI, spread: r * 1.5, count: 11, len: [r * 1.5, r * 2.6], w: [r * 0.34, r * 0.62], colors: design.flame });
-  }
-  const [hi, mid, lo] = design.logoFill;
+
+  // Comet tail: white outer flames with yellow and red cores, outlined in black.
+  const ys = [-0.78, -0.56, -0.34, -0.12, 0.1, 0.32, 0.54, 0.76].map((t) => t * r);
+  const len = (i, y) => r * (2.5 - 1.5 * Math.pow(Math.abs(y) / r, 1.4)) * (i % 2 ? 0.86 : 1);
+  const w = () => r * 0.56;
+  const tail = (fill, scale, wScale, lw = 0) => {
+    const rnd = seeded(L.text + 'tail');
+    ctx.fillStyle = fill;
+    if (lw) { ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.lineJoin = 'round'; }
+    ys.forEach((y, i) => {
+      streakPath(ctx, -r * 0.35, y, Math.PI, len(i, y) * scale, w() * wScale, rnd);
+      if (lw) ctx.stroke(); else ctx.fill();
+    });
+  };
+  tail(ink, 1.02, 1, r * 0.12);
+  tail('#ffffff', 1, 1);
+  tail(L.tailMid, 0.72, 0.62);
+  tail(L.tailCore, 0.45, 0.34);
+
+  // The ball: white sticker edge, black ring, yellow fill.
   ctx.beginPath();
-  ctx.arc(0, 0, r, 0, Math.PI * 2);
-  const g = ctx.createRadialGradient(-r * 0.35, -r * 0.4, r * 0.1, 0, 0, r);
+  ctx.arc(0, 0, r * 1.1, 0, Math.PI * 2);
+  ctx.fillStyle = '#fff';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(0, 0, r * 1.02, 0, Math.PI * 2);
+  ctx.fillStyle = ink;
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(0, 0, r * 0.92, 0, Math.PI * 2);
+  const [hi, mid, lo] = design.logoFill;
+  const g = ctx.createRadialGradient(r * 0.3, -r * 0.35, r * 0.1, 0, 0, r);
   g.addColorStop(0, hi);
   g.addColorStop(0.6, mid);
   g.addColorStop(1, lo);
   ctx.fillStyle = g;
   ctx.fill();
-  ctx.lineWidth = r * 0.13;
-  ctx.strokeStyle = design.ink;
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.arc(0, 0, r * 0.8, 0, Math.PI * 2);
-  ctx.lineWidth = r * 0.025;
-  ctx.stroke();
-  bigText(ctx, design, design.logo.line1, 0, -r * 0.1, r * 0.95, { outline: 0.09, shadow: 0.025, skew: -0.2 });
-  if (design.logo.line2) {
-    ctx.font = font(design, r * 0.25);
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = design.ink;
-    if ('letterSpacing' in ctx) ctx.letterSpacing = `${r * 0.03}px`;
-    ctx.fillText(design.logo.line2, r * 0.015, r * 0.56);
+
+  // Black fire licking into the ball from the left.
+  ctx.save();
+  ctx.clip();
+  ctx.fillStyle = ink;
+  ctx.fillRect(-r, -r, r * 0.3, r * 2);
+  // Rows of sharp black flame tongues, longest through the middle.
+  const rows = 9;
+  for (let i = 0; i < rows; i++) {
+    const y = (-1 + (2 * (i + 0.5)) / rows) * r;
+    const h = r / rows * 1.25;
+    const tip = -r * 0.62 + r * (1.05 - 0.75 * Math.pow(Math.abs(y) / r, 1.6)) * (i % 2 ? 0.78 : 1);
+    ctx.beginPath();
+    ctx.moveTo(-r * 0.7, y - h);
+    ctx.lineTo(tip, y + h * 0.15);
+    ctx.lineTo(-r * 0.7, y + h);
+    ctx.closePath();
+    ctx.fill();
   }
+  ctx.restore();
+
+  // OKC: heavy italic block letters, white with a black outline.
+  ctx.save();
+  ctx.translate(-r * 0.16, r * 0.02);
+  ctx.transform(1.22, 0, -0.3, 1, 0, 0);
+  ctx.font = `${r * 0.9}px "${L.font}", Impact, "Arial Black", sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round';
+  if ('letterSpacing' in ctx) ctx.letterSpacing = `${r * 0.02}px`;
+  ctx.lineWidth = r * 0.17;
+  ctx.strokeStyle = ink;
+  ctx.strokeText(L.text, 0, r * 0.05);
+  ctx.fillStyle = '#fff';
+  ctx.fillText(L.text, 0, r * 0.05);
+  ctx.restore();
+
   ctx.restore();
 }
 
@@ -304,7 +361,7 @@ function centreMark(ctx, design, card, customText) {
     if (v === '6' || v === '9') {
       // Underline so 6 and 9 can't be confused when the card is upside down.
       ctx.beginPath();
-      ctx.roundRect(-78, 150, 140, 26, 13);
+      ctx.roundRect(-84, 192, 140, 26, 13);
       ctx.lineWidth = 22;
       ctx.strokeStyle = design.ink;
       ctx.stroke();
@@ -403,7 +460,7 @@ function drawFace(ctx, design, card, customText) {
   cornerMark(ctx, design, card, 1);
   ctx.restore();
 
-  roundel(ctx, design, ART.W / 2 - 40, ART.H - 165, 86, rnd);
+  logo(ctx, design, ART.W / 2 + 10, ART.H - 168, 78);
 }
 
 function drawBack(ctx, design) {
@@ -424,7 +481,7 @@ function drawBack(ctx, design) {
   texture(ctx, rnd, false);
   flames(ctx, rnd, { x: ART.W + 60, y: -40, ang: Math.PI - 0.62, spread: 420, count: 16, len: [280, 640], w: [40, 86], colors: design.flame });
   flames(ctx, rnd, { x: -60, y: ART.H + 40, ang: -0.62, spread: 420, count: 16, len: [280, 640], w: [40, 86], colors: design.flame });
-  roundel(ctx, design, ART.W / 2 + 40, ART.H / 2, 200, rnd, { tilt: -0.12 });
+  logo(ctx, design, ART.W / 2 + 90, ART.H / 2, 190, { tilt: -0.16 });
   ctx.restore();
 }
 
@@ -433,10 +490,11 @@ function drawBack(ctx, design) {
 let fontsReady = null;
 function loadFonts(design) {
   if (!fontsReady) fontsReady = new Map();
-  if (!fontsReady.has(design.font)) {
-    fontsReady.set(design.font, document.fonts.load(`80px "${design.font}"`).catch(() => {}));
+  const key = design.font + '|' + design.logo.font;
+  if (!fontsReady.has(key)) {
+    fontsReady.set(key, Promise.all([design.font, design.logo.font].map((f) => document.fonts.load(`80px "${f}"`).catch(() => {}))));
   }
-  return fontsReady.get(design.font);
+  return fontsReady.get(key);
 }
 
 // card === null draws the design's card back.
