@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="icon.png">
+  <title>UNO Deck Designer</title>
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lilita+One&family=Nunito:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="stars stars-2"></div>
+    <svg class="pillar" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="towerFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2a1a12"/><stop offset="1" stop-color="#0a0605"/>
+        </linearGradient>
+      </defs>
+      <!-- A city skyline at night with the glow of a game on behind it -->
+      <g fill="url(#towerFill)">
+        <path d="M0 320V250h40v-20h30v30h40v-50h26v40h34v-24h44v44h30v-70h20v-16h40v16h20v90h36v-36h50v-30h40v66h30v-44h60v54h40v-96h14l20-60 20 60h14v96h30v-40h50v-24h40v64h40v-50h30v-30h50v80h40v-34h60v24h40v-60h44v70h40v-40h50v50h36v-30h40v-20h50v60h40v-44h56v70h20v-36h46v56z"/>
+      </g>
+      <g fill="#ffc20e" opacity=".5">
+        <rect x="700" y="200" width="4" height="9" rx="1"/><rect x="712" y="200" width="4" height="9" rx="1"/>
+        <rect x="700" y="230" width="4" height="9" rx="1"/><rect x="712" y="250" width="4" height="9" rx="1"/>
+        <rect x="292" y="226" width="4" height="9" rx="1"/><rect x="304" y="250" width="4" height="9" rx="1"/>
+        <rect x="1020" y="270" width="4" height="9" rx="1"/><rect x="1180" y="262" width="4" height="9" rx="1"/>
+      </g>
+    </svg>
+    <div class="embers"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="icon.png" alt="" class="brand-icon">
+      <div class="brand-text">
+        <span class="brand-name">UNO</span>
+        <span class="brand-sub">Deck Designer</span>
+      </div>
+    </div>
+    <div class="search">
+      <input id="search" type="search" placeholder="Search cards: red 7, skip, wild, draw two..." autofocus>
+    </div>
+    <button id="deckButton" class="secondary deck-button"><span class="btn-icon" aria-hidden="true">Δ</span> Deck to PDF</button>
+    <button id="cartButton" class="cart-button"><span class="btn-icon" aria-hidden="true">❖</span> Cart <span id="cartCount" class="badge">0</span></button>
+  </header>
+  <div class="energy-band" aria-hidden="true"></div>
+
+  <div class="filters" id="filters"></div>
+
+  <main>
+    <div class="results-bar">
+      <span id="resultCount"></span>
+      <div class="results-actions">
+        <button id="addAllButton" class="link-button">Add all shown to cart</button>
+        <button id="clearFiltersButton" class="link-button">Clear search</button>
+      </div>
+    </div>
+    <div id="grid" class="grid"></div>
+    <div class="more"><button id="moreButton" class="secondary">Show more cards</button></div>
+  </main>
+
+  <aside id="cart" class="cart" aria-hidden="true">
+    <div class="cart-head">
+      <h2>Your cart</h2>
+      <button id="closeCart" class="icon-button" title="Close">✕</button>
+    </div>
+    <div id="cartList" class="cart-list"></div>
+    <div class="cart-foot">
+      <button id="cartPdf" class="primary pdf-button">Make PDF</button>
+      <label class="check"><input id="cartOutlines" type="checkbox"> Draw thin cut lines around each card</label>
+      <label class="check"><input id="cartBacks" type="checkbox"> Add card backs (print double-sided)</label>
+      <div class="cart-foot-row">
+        <button id="clearCart" class="secondary">Empty cart</button>
+        <button id="downloadButton" class="secondary">Download images</button>
+      </div>
+    </div>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+
+  <div id="viewer" class="viewer" aria-hidden="true">
+    <div class="viewer-body">
+      <button id="closeViewer" class="icon-button viewer-close" title="Close">✕</button>
+      <img id="viewerImage" alt="">
+      <div class="viewer-info">
+        <h2 id="viewerTitle"></h2>
+        <dl id="viewerFields"></dl>
+        <div id="viewerCustom" class="viewer-custom">
+          <label for="viewerCustomText">House rule printed on this card</label>
+          <textarea id="viewerCustomText" rows="4" maxlength="160" placeholder="Leave blank to write on it by hand"></textarea>
+        </div>
+        <button id="viewerCartButton" class="primary"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="deck" class="deck" aria-hidden="true">
+    <div class="deck-body">
+      <div class="deck-head">
+        <h2>Print a deck</h2>
+        <button id="closeDeck" class="icon-button" title="Close">✕</button>
+      </div>
+      <div class="deck-main">
+        <div class="deck-input">
+          <div class="deck-presets-wrap">
+            <span class="deck-presets-label">Ready-made decks</span>
+            <div id="deckPresets" class="deck-presets"></div>
+            <div id="deckPresetInfo" class="deck-preset-info"></div>
+          </div>
+          <label class="deck-design">Deck design <select id="deckDesign"></select></label>
+          <label for="deckText">Card list, one per line with how many copies</label>
+          <textarea id="deckText" spellcheck="false" placeholder="Red:&#10;1 Red 0&#10;2 Red 7&#10;2 Red Skip&#10;2 Red Draw Two&#10;Wilds:&#10;4 Wild&#10;4 Wild Draw Four&#10;1 Custom Wild 1"></textarea>
+          <button id="deckFind" class="secondary">Find cards</button>
+          <p class="deck-help">Pick a ready-made deck above or write your own list. Type house rules for the customizable wilds by clicking the card. Use the menu next to a card to swap it for another.</p>
+        </div>
+        <div class="deck-list-wrap">
+          <div id="deckSummary" class="deck-summary"></div>
+          <div id="deckList" class="deck-list"></div>
+        </div>
+      </div>
+      <div class="deck-foot">
+        <label class="check"><input id="deckOutlines" type="checkbox"> Draw thin cut lines around each card</label>
+        <label class="check"><input id="deckBacks" type="checkbox"> Add card backs (print double-sided)</label>
+        <span class="deck-note">Prints on a 300 × 225 mm page, 9 cards per page. Print at 100% / actual size.</span>
+        <button id="deckPdf" class="primary" disabled>Make PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="vendor/jszip.min.js"></script>
+  <script src="art.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+  <script src="deck.js?v=1"></script>
+  <script src="magic.js?v=1"></script>
+</body>
+</html>
