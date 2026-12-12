@@ -251,36 +251,53 @@ function spikes(ctx, rnd, { x, ang, ys, len, w, scale = 1 }) {
   });
 }
 
-function logo(ctx, design, cx, cy, r, { tilt = -0.1 } = {}) {
+function logo(ctx, design, cx, cy, r, { tilt = -0.14 } = {}) {
   const L = design.logo;
   const ink = design.ink;
   ctx.save();
   ctx.translate(cx, cy);
   ctx.rotate(tilt);
 
-  // Comet tail: long jagged white flames with gold and red cores, fanning out behind the ball.
-  const n = 9;
-  const spikes = [...Array(n)].map((_, i) => {
-    const t = -1 + (2 * i) / (n - 1); // -1 (top) .. 1 (bottom)
-    return {
-      y: t * r * 0.92,
-      ang: Math.PI - t * 0.06,
-      len: r * (3.3 - 1.7 * Math.pow(Math.abs(t), 1.3)) * (i % 2 ? 0.82 : 1),
-    };
-  });
-  const tail = (fill, lenScale, wScale, lw = 0) => {
-    const rnd = seeded(L.text + 'tail');
-    ctx.fillStyle = fill;
-    if (lw) { ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.lineJoin = 'round'; }
-    for (const sp of spikes) {
-      streakPath(ctx, -r * 0.3, sp.y, sp.ang, sp.len * lenScale, r * 0.6 * wScale, rnd);
-      if (lw) ctx.stroke(); else ctx.fill();
-    }
+  // Comet tail: one streamlined silhouette of straight, sharp spikes (white, then gold, then red streaks).
+  const tips = [
+    [-0.9, 1.7], [-0.66, 2.45], [-0.42, 2.1], [-0.18, 3.1], [0.06, 2.55], [0.3, 2.95], [0.54, 2.2], [0.78, 2.45], [0.98, 1.6],
+  ];
+  const tailPath = (lenScale, yScale) => {
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 0.98 * yScale);
+    tips.forEach(([ty, tl], i) => {
+      ctx.lineTo(-r * tl * lenScale, ty * r * yScale);
+      const next = tips[i + 1];
+      if (next) {
+        const notch = Math.min(tl, next[1]) * 0.7;
+        ctx.lineTo(-r * notch * lenScale, ((ty + next[0]) / 2 + 0.05) * r * yScale);
+      }
+    });
+    ctx.lineTo(0, r * 0.98 * yScale);
+    ctx.closePath();
   };
-  tail(ink, 1.01, 1, r * 0.09);
-  tail('#ffffff', 1, 1);
-  tail(L.tailMid, 0.82, 0.68);
-  tail(L.tailCore, 0.5, 0.24);
+  ctx.lineJoin = 'miter';
+  tailPath(1, 1);
+  ctx.lineWidth = r * 0.1;
+  ctx.strokeStyle = ink;
+  ctx.stroke();
+  ctx.fillStyle = '#fff';
+  ctx.fill();
+  tailPath(0.84, 0.8);
+  ctx.fillStyle = L.tailMid;
+  ctx.fill();
+  // Thin red streaks along every other spike.
+  ctx.fillStyle = L.tailCore;
+  tips.forEach(([ty, tl], i) => {
+    if (i % 2 === 0) return;
+    const y = ty * r * 0.8;
+    ctx.beginPath();
+    ctx.moveTo(-r * 0.2, y - r * 0.07);
+    ctx.lineTo(-r * tl * 0.72, y + r * 0.01);
+    ctx.lineTo(-r * 0.2, y + r * 0.07);
+    ctx.closePath();
+    ctx.fill();
+  });
 
   // The ball: white sticker edge, thin black rim, gold fill.
   ctx.beginPath();
@@ -466,7 +483,7 @@ function drawFace(ctx, design, card, customText) {
   cornerMark(ctx, design, card, 1);
   ctx.restore();
 
-  logo(ctx, design, ART.W / 2 + 40, ART.H - 168, 82);
+  logo(ctx, design, ART.W / 2 + 20, ART.H - 168, 76);
 }
 
 function drawBack(ctx, design) {
@@ -487,7 +504,7 @@ function drawBack(ctx, design) {
   texture(ctx, rnd, false);
   flames(ctx, rnd, { x: ART.W + 60, y: -40, ang: Math.PI - 0.62, spread: 420, count: 16, len: [280, 640], w: [40, 86], colors: design.flame });
   flames(ctx, rnd, { x: -60, y: ART.H + 40, ang: -0.62, spread: 420, count: 16, len: [280, 640], w: [40, 86], colors: design.flame });
-  logo(ctx, design, ART.W / 2 + 105, ART.H / 2, 180, { tilt: -0.14 });
+  logo(ctx, design, ART.W / 2 + 95, ART.H / 2, 180, { tilt: -0.14 });
   ctx.restore();
 }
 
