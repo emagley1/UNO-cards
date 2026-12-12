@@ -17,7 +17,8 @@ const customText = (card) => state.custom[card.id] || '';
 const fullDeckSize = (design) => deckCards(design).reduce((n, c) => n + c.fields['In a deck'], 0);
 const pages = (n) => Math.ceil(n / (LAYOUT.cols * LAYOUT.rows));
 
-// Small renders for the page, as blob URLs.
+// Small renders for the page, as blob URLs. The deck picker shows each deck's Wild card, which
+// carries the deck's own logo (every back now has the same wordmark).
 async function previewUrl(design, card, scale = 0.32) {
   const canvas = await renderCard(design, card, { scale, customText: card ? customText(card) : '' });
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
@@ -37,7 +38,7 @@ function setPreview(img, design, card, scale) {
 function renderDecks() {
   const tiles = state.designs.map((d) => {
     const tile = el('button', { className: 'deck-tile' },
-      setPreview(el('img', { alt: `${d.name} card back` }), d, null, 0.3),
+      setPreview(el('img', { alt: `${d.name} deck` }), d, deckCards(d).find((c) => c.fields.Value === 'Wild') || null, 0.3),
       el('div', { className: 'name', textContent: d.name }),
       el('div', { className: 'sub', textContent: `${fullDeckSize(d)} cards · ${d.tagline || ''}` }));
     tile.dataset.id = d.id;

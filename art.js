@@ -504,7 +504,60 @@ function drawBack(ctx, design) {
   texture(ctx, rnd, false);
   flames(ctx, rnd, { x: ART.W + 60, y: -40, ang: Math.PI - 0.62, spread: 420, count: 16, len: [280, 640], w: [40, 86], colors: design.flame });
   flames(ctx, rnd, { x: -60, y: ART.H + 40, ang: -0.62, spread: 420, count: 16, len: [280, 640], w: [40, 86], colors: design.flame });
-  logo(ctx, design, ART.W / 2 + 95, ART.H / 2, 180, { tilt: -0.14 });
+  ctx.restore();
+  backMark(ctx, design);
+}
+
+// Card back centrepiece: bold slanted wordmark in a tilted oval, in the deck's colours.
+function backMark(ctx, design) {
+  const b = design.back;
+  const ink = design.ink;
+  ctx.save();
+  ctx.translate(ART.W / 2, ART.H / 2);
+  ctx.rotate(-0.38);
+  const rx = 292;
+  const ry = 178;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, rx + 22, ry + 22, 0, 0, Math.PI * 2);
+  ctx.fillStyle = '#fff';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(0, 0, rx + 10, ry + 10, 0, 0, Math.PI * 2);
+  ctx.fillStyle = ink;
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+  const g = ctx.createLinearGradient(0, -ry, 0, ry);
+  g.addColorStop(0, b.ovalLight);
+  g.addColorStop(1, b.oval);
+  ctx.fillStyle = g;
+  ctx.fill();
+
+  ctx.transform(1, 0, -0.16, 1, 0, 0);
+  ctx.font = font(design, 205);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round';
+  const y = 10;
+  // Extruded depth, then a thick outline, then the gold face.
+  for (let i = 14; i > 0; i -= 2) {
+    ctx.lineWidth = 30;
+    ctx.strokeStyle = ink;
+    ctx.strokeText(b.text, i * 0.8, y + i);
+    ctx.fillStyle = b.depth;
+    ctx.fillText(b.text, i * 0.8, y + i);
+  }
+  ctx.lineWidth = 30;
+  ctx.strokeStyle = ink;
+  ctx.strokeText(b.text, 0, y);
+  ctx.lineWidth = 12;
+  ctx.strokeStyle = '#fff';
+  ctx.strokeText(b.text, 0, y);
+  const f = ctx.createLinearGradient(0, y - 80, 0, y + 80);
+  f.addColorStop(0, b.faceLight);
+  f.addColorStop(1, b.face);
+  ctx.fillStyle = f;
+  ctx.fillText(b.text, 0, y);
   ctx.restore();
 }
 
