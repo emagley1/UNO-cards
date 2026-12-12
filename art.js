@@ -251,84 +251,90 @@ function spikes(ctx, rnd, { x, ang, ys, len, w, scale = 1 }) {
   });
 }
 
-function logo(ctx, design, cx, cy, r, { tilt = -0.14 } = {}) {
+function logo(ctx, design, cx, cy, r, { tilt = -0.1 } = {}) {
   const L = design.logo;
   const ink = design.ink;
   ctx.save();
   ctx.translate(cx, cy);
   ctx.rotate(tilt);
 
-  // Comet tail: white outer flames with yellow and red cores, outlined in black.
-  const ys = [-0.78, -0.56, -0.34, -0.12, 0.1, 0.32, 0.54, 0.76].map((t) => t * r);
-  const len = (i, y) => r * (2.5 - 1.5 * Math.pow(Math.abs(y) / r, 1.4)) * (i % 2 ? 0.86 : 1);
-  const w = () => r * 0.56;
-  const tail = (fill, scale, wScale, lw = 0) => {
+  // Comet tail: long jagged white flames with gold and red cores, fanning out behind the ball.
+  const n = 9;
+  const spikes = [...Array(n)].map((_, i) => {
+    const t = -1 + (2 * i) / (n - 1); // -1 (top) .. 1 (bottom)
+    return {
+      y: t * r * 0.92,
+      ang: Math.PI - t * 0.06,
+      len: r * (3.3 - 1.7 * Math.pow(Math.abs(t), 1.3)) * (i % 2 ? 0.82 : 1),
+    };
+  });
+  const tail = (fill, lenScale, wScale, lw = 0) => {
     const rnd = seeded(L.text + 'tail');
     ctx.fillStyle = fill;
     if (lw) { ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.lineJoin = 'round'; }
-    ys.forEach((y, i) => {
-      streakPath(ctx, -r * 0.35, y, Math.PI, len(i, y) * scale, w() * wScale, rnd);
+    for (const sp of spikes) {
+      streakPath(ctx, -r * 0.3, sp.y, sp.ang, sp.len * lenScale, r * 0.6 * wScale, rnd);
       if (lw) ctx.stroke(); else ctx.fill();
-    });
+    }
   };
-  tail(ink, 1.02, 1, r * 0.12);
+  tail(ink, 1.01, 1, r * 0.09);
   tail('#ffffff', 1, 1);
-  tail(L.tailMid, 0.72, 0.62);
-  tail(L.tailCore, 0.45, 0.34);
+  tail(L.tailMid, 0.82, 0.68);
+  tail(L.tailCore, 0.5, 0.24);
 
-  // The ball: white sticker edge, black ring, yellow fill.
+  // The ball: white sticker edge, thin black rim, gold fill.
   ctx.beginPath();
-  ctx.arc(0, 0, r * 1.1, 0, Math.PI * 2);
+  ctx.arc(0, 0, r * 1.09, 0, Math.PI * 2);
   ctx.fillStyle = '#fff';
   ctx.fill();
   ctx.beginPath();
-  ctx.arc(0, 0, r * 1.02, 0, Math.PI * 2);
+  ctx.arc(0, 0, r * 1.03, 0, Math.PI * 2);
   ctx.fillStyle = ink;
   ctx.fill();
   ctx.beginPath();
-  ctx.arc(0, 0, r * 0.92, 0, Math.PI * 2);
+  ctx.arc(0, 0, r * 0.98, 0, Math.PI * 2);
   const [hi, mid, lo] = design.logoFill;
-  const g = ctx.createRadialGradient(r * 0.3, -r * 0.35, r * 0.1, 0, 0, r);
+  const g = ctx.createRadialGradient(r * 0.35, -r * 0.3, r * 0.1, 0, 0, r);
   g.addColorStop(0, hi);
-  g.addColorStop(0.6, mid);
+  g.addColorStop(0.65, mid);
   g.addColorStop(1, lo);
   ctx.fillStyle = g;
   ctx.fill();
 
-  // Black fire licking into the ball from the left.
+  // Black fire filling the left half of the ball, biting into the gold with rows of sharp teeth.
   ctx.save();
   ctx.clip();
   ctx.fillStyle = ink;
-  ctx.fillRect(-r, -r, r * 0.3, r * 2);
-  // Rows of sharp black flame tongues, longest through the middle.
-  const rows = 9;
+  ctx.fillRect(-r, -r, r * 0.8, r * 2);
+  const rows = 12;
   for (let i = 0; i < rows; i++) {
-    const y = (-1 + (2 * (i + 0.5)) / rows) * r;
-    const h = r / rows * 1.25;
-    const tip = -r * 0.62 + r * (1.05 - 0.75 * Math.pow(Math.abs(y) / r, 1.6)) * (i % 2 ? 0.78 : 1);
+    const t = -1 + (2 * (i + 0.5)) / rows;
+    const y = t * r;
+    const h = r / rows;
+    const tip = r * (0.5 - 0.35 * t * t) * (i % 2 ? 0.7 : 1);
     ctx.beginPath();
-    ctx.moveTo(-r * 0.7, y - h);
-    ctx.lineTo(tip, y + h * 0.15);
-    ctx.lineTo(-r * 0.7, y + h);
+    ctx.moveTo(-r * 0.25, y - h * 1.05);
+    ctx.lineTo(tip, y + h * 0.2);
+    ctx.lineTo(-r * 0.25, y + h * 1.05);
     ctx.closePath();
     ctx.fill();
   }
   ctx.restore();
 
-  // OKC: heavy italic block letters, white with a black outline.
+  // OKC: heavy italic block letters, white with a black outline, over the black fire.
   ctx.save();
-  ctx.translate(-r * 0.16, r * 0.02);
-  ctx.transform(1.22, 0, -0.3, 1, 0, 0);
-  ctx.font = `${r * 0.9}px "${L.font}", Impact, "Arial Black", sans-serif`;
+  ctx.translate(-r * 0.52, r * 0.03);
+  ctx.transform(1.28, 0, -0.32, 1, 0, 0);
+  ctx.font = `${r * 0.66}px "${L.font}", Impact, "Arial Black", sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.lineJoin = 'round';
   if ('letterSpacing' in ctx) ctx.letterSpacing = `${r * 0.02}px`;
-  ctx.lineWidth = r * 0.17;
+  ctx.lineWidth = r * 0.15;
   ctx.strokeStyle = ink;
-  ctx.strokeText(L.text, 0, r * 0.05);
+  ctx.strokeText(L.text, 0, r * 0.04);
   ctx.fillStyle = '#fff';
-  ctx.fillText(L.text, 0, r * 0.05);
+  ctx.fillText(L.text, 0, r * 0.04);
   ctx.restore();
 
   ctx.restore();
@@ -460,7 +466,7 @@ function drawFace(ctx, design, card, customText) {
   cornerMark(ctx, design, card, 1);
   ctx.restore();
 
-  logo(ctx, design, ART.W / 2 + 10, ART.H - 168, 78);
+  logo(ctx, design, ART.W / 2 + 40, ART.H - 168, 82);
 }
 
 function drawBack(ctx, design) {
@@ -481,7 +487,7 @@ function drawBack(ctx, design) {
   texture(ctx, rnd, false);
   flames(ctx, rnd, { x: ART.W + 60, y: -40, ang: Math.PI - 0.62, spread: 420, count: 16, len: [280, 640], w: [40, 86], colors: design.flame });
   flames(ctx, rnd, { x: -60, y: ART.H + 40, ang: -0.62, spread: 420, count: 16, len: [280, 640], w: [40, 86], colors: design.flame });
-  logo(ctx, design, ART.W / 2 + 90, ART.H / 2, 190, { tilt: -0.16 });
+  logo(ctx, design, ART.W / 2 + 105, ART.H / 2, 180, { tilt: -0.14 });
   ctx.restore();
 }
 
