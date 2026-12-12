@@ -1,0 +1,798 @@
+{
+ "columns": [
+  "Name",
+  "Design",
+  "Color",
+  "Type",
+  "Value",
+  "In a deck"
+ ],
+ "titleField": "Name",
+ "subtitleFields": [
+  "Design",
+  "Type"
+ ],
+ "filters": [
+  {
+   "column": "Design",
+   "values": [
+    "OKC Blazers"
+   ]
+  },
+  {
+   "column": "Color",
+   "values": [
+    "Yellow",
+    "Red",
+    "Black",
+    "White",
+    "Wild"
+   ]
+  },
+  {
+   "column": "Type",
+   "values": [
+    "Action",
+    "Custom Wild",
+    "Number",
+    "Wild"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "okc-blazers-yellow-0",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Yellow 0",
+   "fields": {
+    "Name": "Yellow 0",
+    "Design": "OKC Blazers",
+    "Color": "Yellow",
+    "Type": "Number",
+    "Value": "0",
+    "In a deck": 1
+   }
+  },
+  {
+   "id": "okc-blazers-yellow-1",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Yellow 1",
+   "fields": {
+    "Name": "Yellow 1",
+    "Design": "OKC Blazers",
+    "Color": "Yellow",
+    "Type": "Number",
+    "Value": "1",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-yellow-2",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Yellow 2",
+   "fields": {
+    "Name": "Yellow 2",
+    "Design": "OKC Blazers",
+    "Color": "Yellow",
+    "Type": "Number",
+    "Value": "2",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-yellow-3",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Yellow 3",
+   "fields": {
+    "Name": "Yellow 3",
+    "Design": "OKC Blazers",
+    "Color": "Yellow",
+    "Type": "Number",
+    "Value": "3",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-yellow-4",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Yellow 4",
+   "fields": {
+    "Name": "Yellow 4",
+    "Design": "OKC Blazers",
+    "Color": "Yellow",
+    "Type": "Number",
+    "Value": "4",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-yellow-5",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Yellow 5",
+   "fields": {
+    "Name": "Yellow 5",
+    "Design": "OKC Blazers",
+    "Color": "Yellow",
+    "Type": "Number",
+    "Value": "5",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-yellow-6",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Yellow 6",
+   "fields": {
+    "Name": "Yellow 6",
+    "Design": "OKC Blazers",
+    "Color": "Yellow",
+    "Type": "Number",
+    "Value": "6",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-yellow-7",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Yellow 7",
+   "fields": {
+    "Name": "Yellow 7",
+    "Design": "OKC Blazers",
+    "Color": "Yellow",
+    "Type": "Number",
+    "Value": "7",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-yellow-8",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Yellow 8",
+   "fields": {
+    "Name": "Yellow 8",
+    "Design": "OKC Blazers",
+    "Color": "Yellow",
+    "Type": "Number",
+    "Value": "8",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-yellow-9",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Yellow 9",
+   "fields": {
+    "Name": "Yellow 9",
+    "Design": "OKC Blazers",
+    "Color": "Yellow",
+    "Type": "Number",
+    "Value": "9",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-yellow-skip",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Yellow Skip",
+   "fields": {
+    "Name": "Yellow Skip",
+    "Design": "OKC Blazers",
+    "Color": "Yellow",
+    "Type": "Action",
+    "Value": "Skip",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-yellow-reverse",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Yellow Reverse",
+   "fields": {
+    "Name": "Yellow Reverse",
+    "Design": "OKC Blazers",
+    "Color": "Yellow",
+    "Type": "Action",
+    "Value": "Reverse",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-yellow-draw-two",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Yellow Draw Two",
+   "fields": {
+    "Name": "Yellow Draw Two",
+    "Design": "OKC Blazers",
+    "Color": "Yellow",
+    "Type": "Action",
+    "Value": "Draw Two",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-red-0",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Red 0",
+   "fields": {
+    "Name": "Red 0",
+    "Design": "OKC Blazers",
+    "Color": "Red",
+    "Type": "Number",
+    "Value": "0",
+    "In a deck": 1
+   }
+  },
+  {
+   "id": "okc-blazers-red-1",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Red 1",
+   "fields": {
+    "Name": "Red 1",
+    "Design": "OKC Blazers",
+    "Color": "Red",
+    "Type": "Number",
+    "Value": "1",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-red-2",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Red 2",
+   "fields": {
+    "Name": "Red 2",
+    "Design": "OKC Blazers",
+    "Color": "Red",
+    "Type": "Number",
+    "Value": "2",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-red-3",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Red 3",
+   "fields": {
+    "Name": "Red 3",
+    "Design": "OKC Blazers",
+    "Color": "Red",
+    "Type": "Number",
+    "Value": "3",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-red-4",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Red 4",
+   "fields": {
+    "Name": "Red 4",
+    "Design": "OKC Blazers",
+    "Color": "Red",
+    "Type": "Number",
+    "Value": "4",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-red-5",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Red 5",
+   "fields": {
+    "Name": "Red 5",
+    "Design": "OKC Blazers",
+    "Color": "Red",
+    "Type": "Number",
+    "Value": "5",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-red-6",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Red 6",
+   "fields": {
+    "Name": "Red 6",
+    "Design": "OKC Blazers",
+    "Color": "Red",
+    "Type": "Number",
+    "Value": "6",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-red-7",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Red 7",
+   "fields": {
+    "Name": "Red 7",
+    "Design": "OKC Blazers",
+    "Color": "Red",
+    "Type": "Number",
+    "Value": "7",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-red-8",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Red 8",
+   "fields": {
+    "Name": "Red 8",
+    "Design": "OKC Blazers",
+    "Color": "Red",
+    "Type": "Number",
+    "Value": "8",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-red-9",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Red 9",
+   "fields": {
+    "Name": "Red 9",
+    "Design": "OKC Blazers",
+    "Color": "Red",
+    "Type": "Number",
+    "Value": "9",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-red-skip",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Red Skip",
+   "fields": {
+    "Name": "Red Skip",
+    "Design": "OKC Blazers",
+    "Color": "Red",
+    "Type": "Action",
+    "Value": "Skip",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-red-reverse",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Red Reverse",
+   "fields": {
+    "Name": "Red Reverse",
+    "Design": "OKC Blazers",
+    "Color": "Red",
+    "Type": "Action",
+    "Value": "Reverse",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-red-draw-two",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Red Draw Two",
+   "fields": {
+    "Name": "Red Draw Two",
+    "Design": "OKC Blazers",
+    "Color": "Red",
+    "Type": "Action",
+    "Value": "Draw Two",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-black-0",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Black 0",
+   "fields": {
+    "Name": "Black 0",
+    "Design": "OKC Blazers",
+    "Color": "Black",
+    "Type": "Number",
+    "Value": "0",
+    "In a deck": 1
+   }
+  },
+  {
+   "id": "okc-blazers-black-1",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Black 1",
+   "fields": {
+    "Name": "Black 1",
+    "Design": "OKC Blazers",
+    "Color": "Black",
+    "Type": "Number",
+    "Value": "1",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-black-2",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Black 2",
+   "fields": {
+    "Name": "Black 2",
+    "Design": "OKC Blazers",
+    "Color": "Black",
+    "Type": "Number",
+    "Value": "2",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-black-3",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Black 3",
+   "fields": {
+    "Name": "Black 3",
+    "Design": "OKC Blazers",
+    "Color": "Black",
+    "Type": "Number",
+    "Value": "3",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-black-4",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Black 4",
+   "fields": {
+    "Name": "Black 4",
+    "Design": "OKC Blazers",
+    "Color": "Black",
+    "Type": "Number",
+    "Value": "4",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-black-5",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Black 5",
+   "fields": {
+    "Name": "Black 5",
+    "Design": "OKC Blazers",
+    "Color": "Black",
+    "Type": "Number",
+    "Value": "5",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-black-6",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Black 6",
+   "fields": {
+    "Name": "Black 6",
+    "Design": "OKC Blazers",
+    "Color": "Black",
+    "Type": "Number",
+    "Value": "6",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-black-7",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Black 7",
+   "fields": {
+    "Name": "Black 7",
+    "Design": "OKC Blazers",
+    "Color": "Black",
+    "Type": "Number",
+    "Value": "7",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-black-8",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Black 8",
+   "fields": {
+    "Name": "Black 8",
+    "Design": "OKC Blazers",
+    "Color": "Black",
+    "Type": "Number",
+    "Value": "8",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-black-9",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Black 9",
+   "fields": {
+    "Name": "Black 9",
+    "Design": "OKC Blazers",
+    "Color": "Black",
+    "Type": "Number",
+    "Value": "9",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-black-skip",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Black Skip",
+   "fields": {
+    "Name": "Black Skip",
+    "Design": "OKC Blazers",
+    "Color": "Black",
+    "Type": "Action",
+    "Value": "Skip",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-black-reverse",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Black Reverse",
+   "fields": {
+    "Name": "Black Reverse",
+    "Design": "OKC Blazers",
+    "Color": "Black",
+    "Type": "Action",
+    "Value": "Reverse",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-black-draw-two",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Black Draw Two",
+   "fields": {
+    "Name": "Black Draw Two",
+    "Design": "OKC Blazers",
+    "Color": "Black",
+    "Type": "Action",
+    "Value": "Draw Two",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-white-0",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - White 0",
+   "fields": {
+    "Name": "White 0",
+    "Design": "OKC Blazers",
+    "Color": "White",
+    "Type": "Number",
+    "Value": "0",
+    "In a deck": 1
+   }
+  },
+  {
+   "id": "okc-blazers-white-1",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - White 1",
+   "fields": {
+    "Name": "White 1",
+    "Design": "OKC Blazers",
+    "Color": "White",
+    "Type": "Number",
+    "Value": "1",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-white-2",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - White 2",
+   "fields": {
+    "Name": "White 2",
+    "Design": "OKC Blazers",
+    "Color": "White",
+    "Type": "Number",
+    "Value": "2",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-white-3",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - White 3",
+   "fields": {
+    "Name": "White 3",
+    "Design": "OKC Blazers",
+    "Color": "White",
+    "Type": "Number",
+    "Value": "3",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-white-4",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - White 4",
+   "fields": {
+    "Name": "White 4",
+    "Design": "OKC Blazers",
+    "Color": "White",
+    "Type": "Number",
+    "Value": "4",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-white-5",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - White 5",
+   "fields": {
+    "Name": "White 5",
+    "Design": "OKC Blazers",
+    "Color": "White",
+    "Type": "Number",
+    "Value": "5",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-white-6",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - White 6",
+   "fields": {
+    "Name": "White 6",
+    "Design": "OKC Blazers",
+    "Color": "White",
+    "Type": "Number",
+    "Value": "6",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-white-7",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - White 7",
+   "fields": {
+    "Name": "White 7",
+    "Design": "OKC Blazers",
+    "Color": "White",
+    "Type": "Number",
+    "Value": "7",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-white-8",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - White 8",
+   "fields": {
+    "Name": "White 8",
+    "Design": "OKC Blazers",
+    "Color": "White",
+    "Type": "Number",
+    "Value": "8",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-white-9",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - White 9",
+   "fields": {
+    "Name": "White 9",
+    "Design": "OKC Blazers",
+    "Color": "White",
+    "Type": "Number",
+    "Value": "9",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-white-skip",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - White Skip",
+   "fields": {
+    "Name": "White Skip",
+    "Design": "OKC Blazers",
+    "Color": "White",
+    "Type": "Action",
+    "Value": "Skip",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-white-reverse",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - White Reverse",
+   "fields": {
+    "Name": "White Reverse",
+    "Design": "OKC Blazers",
+    "Color": "White",
+    "Type": "Action",
+    "Value": "Reverse",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-white-draw-two",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - White Draw Two",
+   "fields": {
+    "Name": "White Draw Two",
+    "Design": "OKC Blazers",
+    "Color": "White",
+    "Type": "Action",
+    "Value": "Draw Two",
+    "In a deck": 2
+   }
+  },
+  {
+   "id": "okc-blazers-wild",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Wild",
+   "fields": {
+    "Name": "Wild",
+    "Design": "OKC Blazers",
+    "Color": "Wild",
+    "Type": "Wild",
+    "Value": "Wild",
+    "In a deck": 4
+   }
+  },
+  {
+   "id": "okc-blazers-wild-draw-four",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Wild Draw Four",
+   "fields": {
+    "Name": "Wild Draw Four",
+    "Design": "OKC Blazers",
+    "Color": "Wild",
+    "Type": "Wild",
+    "Value": "Wild Draw Four",
+    "In a deck": 4
+   }
+  },
+  {
+   "id": "okc-blazers-custom-wild-1",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Custom Wild 1",
+   "fields": {
+    "Name": "Custom Wild 1",
+    "Design": "OKC Blazers",
+    "Color": "Wild",
+    "Type": "Custom Wild",
+    "Value": "Custom 1",
+    "In a deck": 1
+   }
+  },
+  {
+   "id": "okc-blazers-custom-wild-2",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Custom Wild 2",
+   "fields": {
+    "Name": "Custom Wild 2",
+    "Design": "OKC Blazers",
+    "Color": "Wild",
+    "Type": "Custom Wild",
+    "Value": "Custom 2",
+    "In a deck": 1
+   }
+  },
+  {
+   "id": "okc-blazers-custom-wild-3",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Custom Wild 3",
+   "fields": {
+    "Name": "Custom Wild 3",
+    "Design": "OKC Blazers",
+    "Color": "Wild",
+    "Type": "Custom Wild",
+    "Value": "Custom 3",
+    "In a deck": 1
+   }
+  },
+  {
+   "id": "okc-blazers-custom-wild-4",
+   "design": "okc-blazers",
+   "fileName": "OKC Blazers - Custom Wild 4",
+   "fields": {
+    "Name": "Custom Wild 4",
+    "Design": "OKC Blazers",
+    "Color": "Wild",
+    "Type": "Custom Wild",
+    "Value": "Custom 4",
+    "In a deck": 1
+   }
+  }
+ ]
+}
